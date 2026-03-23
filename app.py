@@ -1483,7 +1483,7 @@ def dataframe_to_excel_bytes(df: pd.DataFrame, sheet_name: str = "dados") -> byt
 
 def get_share_heatmap_jscode(high_threshold: float = 0.20, medium_threshold: float = 0.10) -> JsCode:
     return JsCode(
-        f"""
+        fr"""
         function(params) {{
             if (params.value === undefined || params.value === null || params.value === '') {{
                 return {{}};
@@ -1534,7 +1534,7 @@ def render_export_buttons(df_csv: pd.DataFrame, file_prefix: str, label_base: st
 def get_number_formatter_jscode(decimals: int = 0, suffix: str = "") -> JsCode:
     suffix_js = suffix.replace("'", "\'")
     return JsCode(
-        f"""
+        fr"""
         function(params) {{
             if (params.value === undefined || params.value === null || params.value === '') {{
                 return '';
@@ -1555,7 +1555,7 @@ def get_number_formatter_jscode(decimals: int = 0, suffix: str = "") -> JsCode:
 
 def get_flexible_number_formatter_jscode() -> JsCode:
     return JsCode(
-        """
+        r"""
         function(params) {
             if (params.value === undefined || params.value === null || params.value === '') {
                 return '';
@@ -1577,7 +1577,7 @@ def get_flexible_number_formatter_jscode() -> JsCode:
 
 def get_percent_formatter_jscode() -> JsCode:
     return JsCode(
-        """
+        r"""
         function(params) {
             if (params.value === undefined || params.value === null || params.value === '') {
                 return '';
